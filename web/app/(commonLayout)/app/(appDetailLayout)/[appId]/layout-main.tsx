@@ -4,6 +4,8 @@ import type { NavIcon } from '@/app/components/app-sidebar/nav-link'
 import type { App } from '@/types/app'
 import { cn } from '@langgenius/dify-ui/cn'
 import {
+  RiCustomerService2Fill,
+  RiCustomerService2Line,
   RiDashboard2Fill,
   RiDashboard2Line,
   RiFileList3Fill,
@@ -91,6 +93,15 @@ const AppDetailLayout: FC<IAppDetailLayoutProps> = (props) => {
             href: `/app/${appId}/logs`,
             icon: RiFileList3Line,
             selectedIcon: RiFileList3Fill,
+          }]
+        : []
+      ),
+      ...(isCurrentWorkspaceEditor
+        ? [{
+            name: '对话工作台',
+            href: `/app/${appId}/agent-workspace`,
+            icon: RiCustomerService2Line,
+            selectedIcon: RiCustomerService2Fill,
           }]
         : []
       ),
