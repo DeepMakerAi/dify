@@ -7,6 +7,8 @@ import logging
 from flask import request
 from flask_restx import Resource
 from pydantic import BaseModel, Field
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 from werkzeug.exceptions import BadRequest, InternalServerError, NotFound
 
 from controllers.common.schema import register_schema_models
@@ -16,6 +18,7 @@ from controllers.console.wraps import (
     account_initialization_required,
     setup_required,
 )
+from extensions.ext_database import db
 from libs.login import current_user, login_required
 from models.model import App, AppMode, Conversation
 from services.human_message_service import HumanMessageService
@@ -59,26 +62,31 @@ class HumanReplyApi(Resource):
         """
         app_id = str(app_id)
 
-        # 验证应用
-        app_model = App.query.filter(App.id == app_id).first()
-        if not app_model:
-            raise NotFound("App not found")
+        with Session(db.engine, expire_on_commit=False) as session:
+            # 验证应用
+            stmt = select(App).where(App.id == app_id)
+            app_model = session.execute(stmt).scalar_one_or_none()
+            
+            if not app_model:
+                raise NotFound("App not found")
 
-        # 验证应用模式
-        app_mode = AppMode.value_of(app_model.mode)
-        if app_mode not in {AppMode.CHAT, AppMode.AGENT_CHAT, AppMode.ADVANCED_CHAT}:
-            raise AppUnavailableError("Only chat applications support human reply")
+            # 验证应用模式
+            app_mode = AppMode.value_of(app_model.mode)
+            if app_mode not in {AppMode.CHAT, AppMode.AGENT_CHAT, AppMode.ADVANCED_CHAT}:
+                raise AppUnavailableError("Only chat applications support human reply")
 
-        # 解析请求
-        payload = HumanReplyPayload.model_validate(request.json or {})
+            # 解析请求
+            payload = HumanReplyPayload.model_validate(request.json or {})
 
-        # 验证会话
-        conversation = Conversation.query.filter(
-            Conversation.id == payload.conversation_id, Conversation.app_id == app_id
-        ).first()
+            # 验证会话
+            stmt = select(Conversation).where(
+                Conversation.id == payload.conversation_id,
+                Conversation.app_id == app_id
+            )
+            conversation = session.execute(stmt).scalar_one_or_none()
 
-        if not conversation:
-            raise NotFound("Conversation not found")
+            if not conversation:
+                raise NotFound("Conversation not found")
 
         try:
             # 插入人工回复
