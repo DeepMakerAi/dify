@@ -2,7 +2,7 @@
 Human Message Service
 用于处理人工客服消息的插入和管理
 """
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
 from uuid import uuid4
 
@@ -106,8 +106,8 @@ class HumanMessageService:
                 agent_based=False,
                 invoke_from=None,  # 人工回复不需要 invoke_from
                 app_mode=conversation.mode,
-                created_at=datetime.now(timezone.utc),
-                updated_at=datetime.now(timezone.utc),
+                created_at=datetime.now(UTC),
+                updated_at=datetime.now(UTC),
             )
 
             # 5. 保存到数据库
@@ -115,7 +115,7 @@ class HumanMessageService:
 
             # 6. 更新会话的对话计数和时间
             conversation.dialogue_count = conversation.dialogue_count + 1 if conversation.dialogue_count else 1
-            conversation.updated_at = datetime.now(timezone.utc)
+            conversation.updated_at = datetime.now(UTC)
 
             session.commit()
 

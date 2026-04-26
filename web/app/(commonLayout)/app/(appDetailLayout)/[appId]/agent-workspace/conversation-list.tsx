@@ -1,5 +1,6 @@
 'use client'
 
+import { useMemo, useState } from 'react'
 import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import 'dayjs/locale/zh-cn'
@@ -14,50 +15,102 @@ type Props = {
   onSelect: (id: string) => void
 }
 
+type GroupedConversations = {
+  userId: string
+  userName: string
+  conversations: ChatConversationGeneralDetail[]
+}
+
 export default function ConversationList({ conversations, selectedId, onSelect }: Props) {
+  const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(new Set())
+
+  const groupedConversations = useMemo(() => {
+    const groups = new Map<string, GroupedConversations>()
+    
+    conversations.forEach((conversation) => {
+      const userId = conversation.from_end_user_id || 'anonymous'
+      
+      if (!groups.has(userId)) {
+        groups.set(userId, {
+          userId,
+          userName: userId === 'anonymous' ? '匿名用户' : `用户 ${userId.slice(0, 8)}`,
+          conversations: [],
+        })
+      }
+      
+      groups.get(userId)!.conversations.push(conversation)
+    })
+    
+    return Array.from(groups.values()).sort((a, b) => {
+      const aLatest = Math.max(...a.conversations.map(c => c.updated_at))
+      const bLatest = Math.max(...b.conversations.map(c => c.updated_at))
+      return bLatest - aLatest
+    })
+  }, [conversations])
+
+  const toggleGroup = (userId: string) => {
+    setCollapsedGroups((prev) => {
+      const next = new Set(prev)
+      if (next.has(userId))
+        next.delete(userId)
+      else
+        next.add(userId)
+      return next
+    })
+  }
+
+  if (conversations.length === 0) {
+    return (
+      <div className="flex h-full items-center justify-center">
+        <div className="text-center">
+          <div className="mb-3 text-4xl">📭</div>
+          <div className="system-md-medium text-text-secondary">暂无对话</div>
+          <div className="mt-1 system-sm-regular text-text-tertiary">等待客户发起对话</div>
+        </div>
+      </div>
+    )
+  }
+
   return (
-    <div className="h-[calc(100vh-3.5rem)] overflow-y-auto">
-      {conversations.length === 0
-        ? (
-          <div className="flex h-full items-center justify-center text-gray-400">
-            <div className="text-center">
-              <div className="mb-2 text-2xl">📭</div>
-              <div className="text-sm">暂无对话</div>
+    <div className="h-full overflow-y-auto">
+      {groupedConversations.map(group => (
+        <div key={group.userId} className="mb-2">
+          <div
+            onClick={() => toggleGroup(group.userId)}
+            className="sticky top-0 z-[1] flex cursor-pointer items-center justify-between border-b border-divider-subtle bg-background-section-burn px-3 py-2 hover:bg-state-base-hover"
+          >
+            <div className="flex items-center gap-2">
+              <div className={`transition-transform ${collapsedGroups.has(group.userId) ? '-rotate-90' : ''}`}>▼</div>
+              <span className="system-sm-semibold text-text-secondary">{group.userName}</span>
             </div>
+            <span className="system-xs-medium text-text-tertiary">{group.conversations.length}</span>
           </div>
-          )
-        : (
-            conversations.map(conversation => (
-              <div
-                key={conversation.id}
-                onClick={() => onSelect(conversation.id)}
-                className={`
-                cursor-pointer border-b border-gray-100 p-4 transition-colors
-                hover:bg-gray-50
-                ${selectedId === conversation.id ? 'bg-blue-50 border-l-4 border-l-blue-500' : ''}
-              `}
-              >
-                <div className="mb-1 flex items-center justify-between">
-                  <div className="flex-1 truncate font-medium text-gray-900">
-                    {conversation.summary || '未命名会话'}
-                  </div>
-                  {conversation.message_count > 0 && (
-                    <div className="ml-2 rounded-full bg-gray-200 px-2 py-0.5 text-xs text-gray-600">
-                      {conversation.message_count}
-                    </div>
-                  )}
-                </div>
-                {conversation.summary && (
-                  <div className="mb-1 truncate text-sm text-gray-500">
-                    {conversation.summary}
-                  </div>
-                )}
-                <div className="text-xs text-gray-400">
-                  {dayjs(conversation.updated_at * 1000).fromNow()}
-                </div>
+
+          {!collapsedGroups.has(group.userId) && group.conversations.map(conversation => (
+            <div
+              key={conversation.id}
+              onClick={() => onSelect(conversation.id)}
+              className={`cursor-pointer border-b border-divider-subtle p-3 hover:bg-state-base-hover ${
+                selectedId === conversation.id ? 'bg-state-base-hover' : ''
+              }`}
+            >
+              <div className="mb-1 system-sm-semibold text-text-secondary">
+                {conversation.summary || '未命名会话'}
               </div>
-            ))
-          )}
+              <div className="flex items-center justify-between">
+                <span className="system-xs-regular text-text-tertiary">
+                  {dayjs(conversation.updated_at * 1000).fromNow()}
+                </span>
+                {conversation.message_count > 0 && (
+                  <span className="system-xs-medium text-text-tertiary">
+                    {conversation.message_count} 条消息
+                  </span>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
     </div>
   )
 }
