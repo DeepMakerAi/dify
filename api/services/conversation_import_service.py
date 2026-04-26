@@ -148,6 +148,16 @@ class ConversationImportService:
     ) -> dict:
         """创建消息列表（基于 message_id 去重）"""
         stats = {"created": 0, "skipped": 0}
+        
+        # 获取会话中已存在的最后一条消息，用于建立父子关系
+        last_message = (
+            db.session.query(Message)
+            .filter(Message.conversation_id == conversation.id)
+            .order_by(Message.created_at.desc())
+            .first()
+        )
+        
+        previous_message_id = last_message.id if last_message else None
 
         for msg_data in messages_data:
             message_id = msg_data["message_id"]  # 必需字段
@@ -157,6 +167,8 @@ class ConversationImportService:
 
             if existing:
                 stats["skipped"] += 1
+                # 如果消息已存在，更新 previous_message_id 以保持链条连续
+                previous_message_id = message_id
                 continue
 
             # 解析时间
@@ -176,7 +188,7 @@ class ConversationImportService:
                 from_account_id = msg_data.get("from_account_id") or account_id
                 from_end_user_id = None
 
-            # 创建消息
+            # 创建消息，设置 parent_message_id 以建立消息链
             message = Message(
                 id=message_id,
                 app_id=app.id,
@@ -194,7 +206,7 @@ class ConversationImportService:
                 answer_tokens=0,
                 answer_unit_price=0,
                 answer_price_unit=0.001,
-                parent_message_id=None,
+                parent_message_id=previous_message_id,  # 设置父消息ID
                 provider_response_latency=0,
                 total_price=0,
                 currency="USD",
@@ -217,6 +229,9 @@ class ConversationImportService:
             db.session.add(message)
             conversation.dialogue_count += 1
             stats["created"] += 1
+            
+            # 更新 previous_message_id 为当前消息，以便下一条消息引用
+            previous_message_id = message_id
 
         db.session.flush()
         return stats

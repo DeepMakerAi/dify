@@ -1,173 +1,132 @@
 {
   "conversations": [
     {
-      "conversation_id": "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
-      "user": "customer-001",
-      "name": "iPhone 13 Pro Max 咨询",
-      "summary": "客户咨询 iPhone 13 Pro Max 价格和颜色",
-      "inputs": {},
+      "user": "user-zhang-san",
+      "name": "产品咨询",
+      "conversation_id": "f1e2d3c4-b5a6-4789-9012-3456789abcde",
+      "summary": "客户咨询产品功能和价格",
       "messages": [
         {
-          "message_id": "11111111-2222-3333-4444-555555555551",
-          "query": "你好，我想咨询一下 iPhone 13 Pro Max",
-          "answer": "您好！很高兴为您服务。iPhone 13 Pro Max 是我们的旗舰产品，请问您想了解哪方面的信息呢？",
+          "message_id": "11111111-1111-4111-8111-111111111111",
+          "query": "你好，我想了解一下你们的产品有哪些功能？",
+          "answer": "您好！我们的产品主要有以下核心功能：\n1. 智能对话系统\n2. 知识库管理\n3. 工作流编排\n4. 多模型支持\n5. API集成\n请问您对哪方面比较感兴趣？",
           "from_source": "api",
-          "created_at": "2024-01-01T10:00:00Z"
+          "created_at": "2024-04-20T10:00:00Z"
         },
         {
-          "message_id": "11111111-2222-3333-4444-555555555552",
-          "query": "价格是多少？",
-          "answer": "iPhone 13 Pro Max 的价格根据存储容量不同：\n- 128GB: ¥8999\n- 256GB: ¥9799\n- 512GB: ¥11599\n- 1TB: ¥13399",
+          "message_id": "22222222-2222-4222-8222-222222222222",
+          "query": "价格怎么样？有没有免费版本？",
+          "answer": "我们提供多种版本：\n- 免费版：基础功能，适合个人用户\n- 专业版：¥299/月，包含高级功能\n- 企业版：定制化方案，请联系销售\n您可以先试用免费版体验一下。",
           "from_source": "api",
-          "created_at": "2024-01-01T10:01:00Z"
+          "created_at": "2024-04-20T10:02:00Z"
         },
         {
-          "message_id": "11111111-2222-3333-4444-555555555553",
-          "query": "",
-          "answer": "您好，我是人工客服小王。目前我们有促销活动，购买可享受9折优惠，还送无线充电器！",
-          "from_source": "console",
-          "created_at": "2024-01-01T10:02:00Z"
-        },
-        {
-          "message_id": "11111111-2222-3333-4444-555555555554",
-          "query": "太好了！有什么颜色可选？",
-          "answer": "iPhone 13 Pro Max 提供5种颜色：石墨色、金色、银色、远峰蓝色、苍岭绿色",
+          "message_id": "33333333-3333-4333-8333-333333333333",
+          "query": "免费版有什么限制吗？",
+          "answer": "免费版的主要限制包括：\n- 每月200次API调用\n- 单个知识库最多1000条数据\n- 不支持自定义模型\n- 社区技术支持\n如果需要更多资源，建议升级到专业版。",
           "from_source": "api",
-          "created_at": "2024-01-01T10:03:00Z"
+          "created_at": "2024-04-20T10:05:00Z"
         }
       ]
     },
     {
-      "conversation_id": "b2c3d4e5-f6a7-4b5c-9d0e-1f2a3b4c5d6e",
-      "user": "customer-001",
-      "name": "退货咨询",
-      "summary": "客户咨询退货流程和运费问题",
-      "inputs": {},
+      "user": "user-zhang-san",
+      "name": "技术支持",
+      "conversation_id": "a9b8c7d6-e5f4-4321-8765-fedcba987654",
+      "summary": "API集成问题咨询",
       "messages": [
         {
-          "message_id": "22222222-3333-4444-5555-666666666661",
-          "query": "我想了解一下退货流程",
-          "answer": "退货流程如下：\n1. 在订单页面申请退货\n2. 填写退货原因\n3. 等待审核（1-2个工作日）\n4. 寄回商品\n5. 收到商品后3-5个工作日退款",
+          "message_id": "44444444-4444-4444-8444-444444444444",
+          "query": "我在集成API的时候遇到了401错误，怎么解决？",
+          "answer": "401错误通常是认证问题，请检查：\n1. API Key是否正确\n2. 请求头中是否包含 Authorization: Bearer {your_api_key}\n3. API Key是否已过期\n您可以在控制台重新生成API Key试试。",
           "from_source": "api",
-          "created_at": "2024-01-02T09:00:00Z"
+          "created_at": "2024-04-21T14:30:00Z"
         },
         {
-          "message_id": "22222222-3333-4444-5555-666666666662",
-          "query": "",
-          "answer": "补充说明：如果是质量问题，我们承担运费；如果是个人原因，需要您自行承担运费。7天无理由退货哦！",
+          "message_id": "55555555-5555-4555-8555-555555555555",
+          "query": "我检查了，API Key是对的，还是不行",
+          "answer": "",
           "from_source": "console",
-          "created_at": "2024-01-02T09:01:00Z"
+          "created_at": "2024-04-21T14:35:00Z"
         },
         {
-          "message_id": "22222222-3333-4444-5555-666666666663",
-          "query": "明白了，谢谢",
-          "answer": "不客气！如有其他问题随时联系我们。祝您购物愉快！",
+          "message_id": "66666666-6666-4666-8666-666666666666",
+          "query": "",
+          "answer": "好的，我帮您看一下。请问您使用的是哪个接口？能提供一下完整的请求示例吗？",
+          "from_source": "console",
+          "created_at": "2024-04-21T14:36:00Z"
+        },
+        {
+          "message_id": "77777777-7777-4777-8777-777777777777",
+          "query": "我用的是 /v1/chat-messages 接口",
+          "answer": "明白了。请确认您的请求格式是否正确，特别注意：\n1. Content-Type 必须是 application/json\n2. user 字段是必填的\n3. query 字段不能为空\n如果还有问题，可以把错误日志发给我看看。",
           "from_source": "api",
-          "created_at": "2024-01-02T09:02:00Z"
+          "created_at": "2024-04-21T14:40:00Z"
         }
       ]
     },
     {
-      "conversation_id": "c3d4e5f6-a7b8-4c5d-9e0f-1a2b3c4d5e6f",
-      "user": "customer-001",
-      "name": "配件购买咨询",
-      "summary": "客户咨询手机壳和钢化膜",
-      "inputs": {},
+      "user": "user-li-si",
+      "name": "功能建议",
+      "conversation_id": "b1c2d3e4-f5a6-4789-0123-456789abcdef",
+      "summary": "用户提出新功能建议",
       "messages": [
         {
-          "message_id": "33333333-4444-5555-6666-777777777771",
-          "query": "有没有适合 iPhone 13 Pro Max 的手机壳？",
-          "answer": "有的！我们有多款手机壳可选：\n1. 硅胶保护壳 - ¥199\n2. 皮革保护壳 - ¥399\n3. 透明保护壳 - ¥149\n4. MagSafe 保护壳 - ¥329",
+          "message_id": "88888888-8888-4888-8888-888888888888",
+          "query": "能不能支持语音输入功能？",
+          "answer": "感谢您的建议！语音输入功能确实很实用，我们已经在规划中了。预计下个季度会推出语音转文字功能，敬请期待！",
           "from_source": "api",
-          "created_at": "2024-01-03T14:30:00Z"
+          "created_at": "2024-04-22T09:15:00Z"
         },
         {
-          "message_id": "33333333-4444-5555-6666-777777777772",
-          "query": "钢化膜呢？",
-          "answer": "钢化膜我们也有：\n- 普通钢化膜 - ¥39\n- 防窥钢化膜 - ¥89\n- 蓝光钢化膜 - ¥69",
+          "message_id": "99999999-9999-4999-8999-999999999999",
+          "query": "太好了！那支持哪些语言呢？",
+          "answer": "初期版本会支持：\n- 中文（普通话）\n- 英语\n- 日语\n后续会根据用户需求逐步增加更多语言支持。",
           "from_source": "api",
-          "created_at": "2024-01-03T14:31:00Z"
-        },
-        {
-          "message_id": "33333333-4444-5555-6666-777777777773",
-          "query": "",
-          "answer": "现在购买手机壳+钢化膜套装，可以享受8折优惠！推荐您选择 MagSafe 保护壳 + 防窥钢化膜的组合。",
-          "from_source": "console",
-          "created_at": "2024-01-03T14:32:00Z"
+          "created_at": "2024-04-22T09:18:00Z"
         }
       ]
     },
     {
-      "conversation_id": "d4e5f6a7-b8c9-4d5e-0f1a-2b3c4d5e6f7a",
-      "user": "customer-001",
-      "name": "保修政策咨询",
-      "summary": "客户咨询保修期限和延保服务",
-      "inputs": {},
+      "user": "user-wang-wu",
+      "name": "账号问题",
+      "conversation_id": "c2d3e4f5-a6b7-4890-1234-567890abcdef",
+      "summary": "账号登录和权限问题",
       "messages": [
         {
-          "message_id": "44444444-5555-6666-7777-888888888881",
-          "query": "iPhone 的保修期是多久？",
-          "answer": "iPhone 标准保修期为1年，包括硬件保修和90天免费电话技术支持。",
-          "from_source": "api",
-          "created_at": "2024-01-04T11:00:00Z"
-        },
-        {
-          "message_id": "44444444-5555-6666-7777-888888888882",
-          "query": "可以延长保修吗？",
-          "answer": "可以的！您可以购买 AppleCare+ 服务计划：\n- AppleCare+ (2年) - ¥1398\n- AppleCare+ 含意外损坏保障 (2年) - ¥1798",
-          "from_source": "api",
-          "created_at": "2024-01-04T11:01:00Z"
-        },
-        {
-          "message_id": "44444444-5555-6666-7777-888888888883",
-          "query": "",
-          "answer": "建议您购买含意外损坏保障的版本，屏幕维修只需¥188，其他损坏只需¥628，非常划算！",
+          "message_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "query": "我的账号突然登录不上了，提示密码错误",
+          "answer": "",
           "from_source": "console",
-          "created_at": "2024-01-04T11:02:00Z"
+          "created_at": "2024-04-23T16:20:00Z"
         },
         {
-          "message_id": "44444444-5555-6666-7777-888888888884",
-          "query": "好的，我考虑一下",
-          "answer": "没问题！购买后60天内都可以加购 AppleCare+。有需要随时联系我们！",
-          "from_source": "api",
-          "created_at": "2024-01-04T11:03:00Z"
-        }
-      ]
-    },
-    {
-      "conversation_id": "e5f6a7b8-c9d0-4e5f-1a2b-3c4d5e6f7a8b",
-      "user": "customer-001",
-      "name": "分期付款咨询",
-      "summary": "客户咨询分期付款方式和利息",
-      "inputs": {},
-      "messages": [
-        {
-          "message_id": "55555555-6666-7777-8888-999999999991",
-          "query": "可以分期付款吗？",
-          "answer": "当然可以！我们支持多种分期方式：\n- 花呗分期：3/6/12期免息\n- 信用卡分期：3/6/12/24期\n- 京东白条：3/6/12期免息",
-          "from_source": "api",
-          "created_at": "2024-01-05T16:00:00Z"
-        },
-        {
-          "message_id": "55555555-6666-7777-8888-999999999992",
-          "query": "12期每月要还多少？",
-          "answer": "以 iPhone 13 Pro Max 256GB (¥9799) 为例：\n- 12期免息：每月¥816.58\n- 总价不变，无额外费用",
-          "from_source": "api",
-          "created_at": "2024-01-05T16:01:00Z"
-        },
-        {
-          "message_id": "55555555-6666-7777-8888-999999999993",
+          "message_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
           "query": "",
-          "answer": "现在下单还可以叠加9折优惠！实际只需¥8819，12期每月只要¥734.92，非常划算！",
+          "answer": "您好，我来帮您处理。请问您的注册邮箱是什么？我帮您重置密码。",
           "from_source": "console",
-          "created_at": "2024-01-05T16:02:00Z"
+          "created_at": "2024-04-23T16:21:00Z"
         },
         {
-          "message_id": "55555555-6666-7777-8888-999999999994",
-          "query": "太好了，我现在就下单",
-          "answer": "太棒了！请点击下方链接进入购买页面，选择您喜欢的颜色和分期方式即可。",
+          "message_id": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+          "query": "我的邮箱是 wangwu@example.com",
+          "answer": "",
+          "from_source": "console",
+          "created_at": "2024-04-23T16:23:00Z"
+        },
+        {
+          "message_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+          "query": "",
+          "answer": "好的，我已经给您发送了密码重置邮件，请查收。如果5分钟内没收到，请检查垃圾邮件箱。",
+          "from_source": "console",
+          "created_at": "2024-04-23T16:24:00Z"
+        },
+        {
+          "message_id": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+          "query": "收到了，谢谢！",
+          "answer": "不客气！如果还有其他问题随时联系我们。祝您使用愉快！",
           "from_source": "api",
-          "created_at": "2024-01-05T16:03:00Z"
+          "created_at": "2024-04-23T16:30:00Z"
         }
       ]
     }
