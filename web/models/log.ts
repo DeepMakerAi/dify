@@ -85,6 +85,8 @@ export type MessageContent = {
   agent_thoughts: any[] // TODO
   workflow_run_id: string
   parent_message_id: string | null
+  from_source?: string
+  from_account_id?: string
 }
 
 export type CompletionConversationGeneralDetail = {

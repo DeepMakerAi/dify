@@ -59,6 +59,8 @@ class MessageListItem(ResponseModel):
     status: str
     error: str | None = None
     extra_contents: list[ExecutionExtraContentDomainModel]
+    from_source: str | None = None
+    from_account_id: str | None = None
 
     @field_validator("inputs", mode="before")
     @classmethod

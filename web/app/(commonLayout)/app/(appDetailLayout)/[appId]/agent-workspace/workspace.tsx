@@ -27,9 +27,9 @@ export default function AgentWorkspace({ appId }: Props) {
   }, [conversations, selectedConversationId])
 
   return (
-    <div className="flex h-full flex-col bg-background-body px-6 py-4">
-      <div className="flex h-0 grow gap-4">
-        <div className="w-96 shrink-0">
+    <div className="flex h-full flex-col">
+      <div className="flex h-0 grow gap-3">
+        <div className="w-80 shrink-0">
           <ConversationList
             conversations={conversations}
             selectedId={selectedConversationId}
@@ -46,11 +46,11 @@ export default function AgentWorkspace({ appId }: Props) {
               />
               )
             : (
-              <div className="flex h-full items-center justify-center rounded-xl border border-divider-subtle bg-background-default">
+              <div className="flex h-full items-center justify-center">
                 <div className="text-center">
-                  <div className="mb-4 text-7xl">💬</div>
-                  <div className="system-xl-semibold text-text-secondary">选择一个会话开始</div>
-                  <div className="mt-3 system-sm-regular text-text-tertiary">从左侧列表中选择一个会话查看详情</div>
+                  <div className="mb-3 text-6xl opacity-40">💬</div>
+                  <div className="system-lg-semibold text-text-tertiary">选择一个会话开始</div>
+                  <div className="mt-2 system-sm-regular text-text-quaternary">从左侧列表中选择一个会话查看详情</div>
                 </div>
               </div>
               )}

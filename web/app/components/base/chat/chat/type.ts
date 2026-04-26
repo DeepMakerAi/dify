@@ -123,6 +123,9 @@ export type IChatItem = {
   humanInputFormDataList?: HumanInputFormData[]
   humanInputFilledFormDataList?: HumanInputFilledFormData[]
   extra_contents?: ExtraContent[]
+  // for message source
+  from_source?: string
+  from_account_id?: string
 }
 
 export type Metadata = {

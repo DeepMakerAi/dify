@@ -63,6 +63,8 @@ function getFormattedChatList(messages: any[]) {
       humanInputFormDataList,
       humanInputFilledFormDataList,
       workflow_run_id: workflowRunId,
+      from_source: item.from_source,
+      from_account_id: item.from_account_id,
     })
   })
   return newChatList

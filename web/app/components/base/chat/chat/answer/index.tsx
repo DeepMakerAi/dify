@@ -73,6 +73,8 @@ const Answer: FC<AnswerProps> = ({
   } = item
   const hasAgentThoughts = !!agent_thoughts?.length
   const hasHumanInputs = !!humanInputFormDataList?.length || !!humanInputFilledFormDataList?.length
+  // 判断是否为人工回复
+  const isHumanReply = item.from_source === 'console'
 
   const [containerWidth, setContainerWidth] = useState(0)
   const [contentWidth, setContentWidth] = useState(0)
@@ -153,6 +155,17 @@ const Answer: FC<AnswerProps> = ({
         </div>
       )}
       <div className="chat-answer-container group ml-4 w-0 grow pb-4" ref={containerRef} data-testid="chat-answer-container">
+        {/* 人工/AI 标记 */}
+        {isHumanReply && (
+          <div className="mb-1 inline-block rounded bg-util-colors-green-green-100 px-1.5 py-0.5 system-xs-medium text-util-colors-green-green-700">
+            人工
+          </div>
+        )}
+        {!isHumanReply && !responding && (
+          <div className="mb-1 inline-block rounded bg-util-colors-blue-light-blue-light-100 px-1.5 py-0.5 system-xs-medium text-util-colors-blue-light-blue-light-700">
+            AI
+          </div>
+        )}
         {/* Block 1: Workflow Process + Human Input Forms */}
         {hasHumanInputs && (
           <div className={cn('group relative pr-10', chatAnswerContainerInner)} data-testid="chat-answer-container-humaninput">

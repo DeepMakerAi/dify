@@ -788,6 +788,9 @@ export const useChat = (
               inputs: newResponseItem.inputs,
               query: newResponseItem.query,
             },
+            // for message source
+            from_source: newResponseItem.from_source,
+            from_account_id: newResponseItem.from_account_id,
           })
         }
         if (config?.suggested_questions_after_answer?.enabled && !hasStopRespondedRef.current && onGetSuggestedQuestions) {

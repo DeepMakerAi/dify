@@ -114,7 +114,18 @@ function buildChatItemTree(allMessages: IChatItem[]): ChatItemInTree[] {
   let lastAppendedLegacyAnswer: ChatItemInTree | null = null
   for (let i = 0; i < allMessages.length; i += 2) {
     const question = allMessages[i]!
-    const answer = allMessages[i + 1]!
+    const answer = allMessages[i + 1]
+
+    // Handle case where there's no answer (shouldn't happen in normal flow)
+    if (!answer) {
+      const questionNode: ChatItemInTree = {
+        ...question,
+        children: [],
+      }
+      map[question.id] = questionNode
+      rootNodes.push(questionNode)
+      continue
+    }
 
     const isLegacy = question.parentMessageId === UUID_NIL
     const parentMessageId = isLegacy

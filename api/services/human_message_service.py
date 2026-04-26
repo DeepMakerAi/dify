@@ -25,12 +25,15 @@ class HumanMessageService:
     ) -> Message:
         """
         插入人工回复到 Dify 会话
+        
+        策略：每次都创建新的人工回复消息，支持连续多次回复
+        query 字段留空，只填充 answer 字段
 
         Args:
             conversation_id: 会话ID
-            query: 客户问题（如果是人工主动发送，可以为空）
+            query: 客户问题（人工回复时留空）
             answer: 人工回复内容
-            parent_message_id: 上一条消息ID
+            parent_message_id: 上一条消息ID（可选）
             from_account_id: 客服账号ID
 
         Returns:
@@ -44,7 +47,7 @@ class HumanMessageService:
             if not conversation:
                 raise ValueError(f"Conversation {conversation_id} not found")
 
-            # 2. 如果没有指定 parent_message_id，获取最后一条消息
+            # 2. 获取最后一条消息作为 parent_message_id
             if not parent_message_id:
                 stmt = (
                     select(Message)
@@ -53,72 +56,46 @@ class HumanMessageService:
                     .limit(1)
                 )
                 last_message = session.execute(stmt).scalar_one_or_none()
-
                 if last_message:
                     parent_message_id = last_message.id
 
-            # 3. 如果 query 为空，从最后一条客户消息获取
-            if not query:
-                stmt = (
-                    select(Message)
-                    .where(
-                        Message.conversation_id == conversation_id,
-                        Message.from_source == ConversationFromSource.API,  # 只查询来自 API 的客户消息
-                    )
-                    .order_by(Message.created_at.desc())
-                    .limit(1)
-                )
-                last_customer_message = session.execute(stmt).scalar_one_or_none()
-
-                if last_customer_message:
-                    query = last_customer_message.query
-                else:
-                    query = ""  # 如果没有客户消息，使用空字符串
-
-            # 4. 创建人工消息
+            # 3. 创建人工回复消息（query 为空，只有 answer）
             message = Message(
                 id=str(uuid4()),
                 app_id=conversation.app_id,
                 conversation_id=conversation_id,
                 parent_message_id=parent_message_id,
-                # 输入参数（人工回复没有输入参数，使用空字典）
                 inputs={},
-                # 用户问题
-                query=query,
-                message={"role": "user", "content": query},
-                message_tokens=len(query),
+                query="",  # 人工回复的 query 为空
+                message={"role": "assistant", "content": answer},  # 角色为 assistant
+                message_tokens=0,
                 message_unit_price=Decimal(0),
                 message_price_unit=Decimal("0.001"),
-                # 人工回复
                 answer=answer,
                 answer_tokens=len(answer),
                 answer_unit_price=Decimal(0),
                 answer_price_unit=Decimal("0.001"),
-                # 标记来源
-                from_source=ConversationFromSource.CONSOLE,  # 使用枚举值
+                from_source=ConversationFromSource.CONSOLE,  # 标记为来自控制台
                 from_account_id=from_account_id,
                 from_end_user_id=conversation.from_end_user_id,
-                # 其他字段
                 status="normal",
                 currency="USD",
                 total_price=Decimal(0),
                 provider_response_latency=0,
                 agent_based=False,
-                invoke_from=None,  # 人工回复不需要 invoke_from
+                invoke_from=None,
                 app_mode=conversation.mode,
                 created_at=datetime.now(UTC),
                 updated_at=datetime.now(UTC),
             )
 
-            # 5. 保存到数据库
             session.add(message)
-
-            # 6. 更新会话的对话计数和时间
+            
+            # 4. 更新会话的对话计数和时间
             conversation.dialogue_count = conversation.dialogue_count + 1 if conversation.dialogue_count else 1
             conversation.updated_at = datetime.now(UTC)
 
             session.commit()
-
             return message
 
     @staticmethod
