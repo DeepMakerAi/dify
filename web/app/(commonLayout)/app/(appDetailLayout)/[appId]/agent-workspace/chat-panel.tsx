@@ -66,14 +66,14 @@ export default function ChatPanel({ appId, conversationId, onMessageSent }: Prop
   }
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex-1 overflow-y-auto p-4">
+    <div className="flex h-full flex-col overflow-hidden rounded-xl border border-divider-subtle bg-background-default">
+      <div className="flex-1 overflow-y-auto p-6">
         {messages.length === 0
           ? (
             <div className="flex h-full items-center justify-center">
               <div className="text-center">
-                <div className="mb-3 text-5xl">💭</div>
-                <div className="system-lg-medium text-text-secondary">暂无消息</div>
+                <div className="mb-4 text-6xl">💭</div>
+                <div className="system-lg-semibold text-text-secondary">暂无消息</div>
               </div>
             </div>
             )
@@ -85,21 +85,22 @@ export default function ChatPanel({ appId, conversationId, onMessageSent }: Prop
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="border-t border-divider-subtle p-4">
-        <div className="flex items-end gap-2">
+      <div className="border-t border-divider-subtle bg-background-section-burn p-4">
+        <div className="flex items-end gap-3">
           <textarea
             value={replyText}
             onChange={e => setReplyText(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="输入回复... (Enter 发送)"
-            className="flex-1 resize-none rounded-lg border border-divider-regular p-3 system-sm-regular focus:border-util-colors-blue-brand-blue-brand-600 focus:outline-none"
+            className="flex-1 resize-none rounded-lg border border-divider-regular bg-background-default p-3 system-sm-regular transition-colors focus:border-util-colors-blue-brand-blue-brand-600 focus:outline-none disabled:opacity-50"
             rows={3}
             disabled={isSending}
           />
           <button
             onClick={handleSendReply}
             disabled={!replyText.trim() || isSending}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-util-colors-blue-brand-blue-brand-600 text-white hover:bg-util-colors-blue-brand-blue-brand-700 disabled:opacity-50"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-util-colors-blue-brand-blue-brand-600 text-white transition-colors hover:bg-util-colors-blue-brand-blue-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
+            title="发送"
           >
             <RiSendPlaneFill className="h-5 w-5" />
           </button>
@@ -114,23 +115,27 @@ function MessageBubble({ message }: { message: ChatMessage }) {
   const messageTime = dayjs(message.created_at * 1000).format('HH:mm')
 
   return (
-    <div className="mb-4">
+    <div className="mb-6">
       {message.query && (
-        <div className="mb-2">
-          <div className="system-xs-regular text-text-tertiary">{messageTime}</div>
-          <div className="mt-1 rounded-lg bg-background-section-burn p-3">
-            <p className="system-sm-regular text-text-secondary">{message.query}</p>
+        <div className="mb-3">
+          <div className="mb-1 system-xs-regular text-text-quaternary">{messageTime}</div>
+          <div className="inline-block max-w-[80%] rounded-2xl rounded-tl-sm bg-background-section-burn p-4 shadow-xs">
+            <p className="system-sm-regular text-text-secondary whitespace-pre-wrap">{message.query}</p>
           </div>
         </div>
       )}
 
       {message.answer && (
-        <div className="mb-2 text-right">
-          <div className="system-xs-regular text-text-tertiary">{messageTime}</div>
-          <div className={`mt-1 inline-block rounded-lg p-3 text-left ${
-            isHuman ? 'bg-util-colors-green-green-600' : 'bg-util-colors-blue-brand-blue-brand-600'
-          }`}>
-            <p className="system-sm-regular text-white">{message.answer}</p>
+        <div className="mb-3 flex justify-end">
+          <div className="text-right">
+            <div className="mb-1 system-xs-regular text-text-quaternary">{messageTime}</div>
+            <div className={`inline-block max-w-[80%] rounded-2xl rounded-tr-sm p-4 shadow-xs ${
+              isHuman 
+                ? 'bg-util-colors-green-green-600' 
+                : 'bg-util-colors-blue-brand-blue-brand-600'
+            }`}>
+              <p className="system-sm-regular text-white whitespace-pre-wrap">{message.answer}</p>
+            </div>
           </div>
         </div>
       )}
