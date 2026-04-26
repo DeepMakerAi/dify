@@ -1,0 +1,16 @@
+{
+  "title": "Agent Workspace",
+  "tenant": "Tenant",
+  "conversationId": "Conversation",
+  "anonymous": "Anonymous",
+  "noConversations": "No Conversations",
+  "waitingForCustomer": "Waiting for customers to start conversations",
+  "noMessages": "No Messages",
+  "selectConversation": "Select a conversation to start",
+  "selectConversationHint": "Choose a conversation from the list on the left",
+  "messageCount": "{{count}} messages",
+  "replyPlaceholder": "Type your reply... (Enter to send)",
+  "sendButton": "Send",
+  "sendFailed": "Failed to send, please try again",
+  "updatedAt": "Updated {{time}}"
+}

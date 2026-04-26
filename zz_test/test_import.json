@@ -1,0 +1,63 @@
+{
+  "conversations": [
+    {
+      "conversation_id": "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+      "user": "test-user-123",
+      "name": "测试会话1",
+      "summary": "这是一个测试会话",
+      "inputs": {},
+      "messages": [
+        {
+          "message_id": "11111111-2222-3333-4444-555555555551",
+          "query": "你好，我想咨询一下产品信息",
+          "answer": "您好！很高兴为您服务。请问您想了解哪方面的产品信息呢？",
+          "from_source": "api",
+          "created_at": "2024-01-01T10:00:00Z"
+        },
+        {
+          "message_id": "11111111-2222-3333-4444-555555555552",
+          "query": "iPhone 13 Pro Max 的价格是多少？",
+          "answer": "iPhone 13 Pro Max 的价格根据存储容量不同而有所差异：\n- 128GB: ¥8999\n- 256GB: ¥9799\n- 512GB: ¥11599\n- 1TB: ¥13399",
+          "from_source": "api",
+          "created_at": "2024-01-01T10:01:00Z"
+        },
+        {
+          "message_id": "11111111-2222-3333-4444-555555555553",
+          "query": "",
+          "answer": "您好，我是人工客服。关于 iPhone 13 Pro Max，目前我们有促销活动，购买可享受9折优惠！",
+          "from_source": "console",
+          "created_at": "2024-01-01T10:02:00Z"
+        },
+        {
+          "message_id": "11111111-2222-3333-4444-555555555554",
+          "query": "太好了！有什么颜色可选？",
+          "answer": "iPhone 13 Pro Max 提供以下颜色选择：\n1. 石墨色\n2. 金色\n3. 银色\n4. 远峰蓝色\n5. 苍岭绿色（新色）",
+          "from_source": "api",
+          "created_at": "2024-01-01T10:03:00Z"
+        }
+      ]
+    },
+    {
+      "conversation_id": "b2c3d4e5-f6a7-4b5c-9d0e-1f2a3b4c5d6e",
+      "user": "test-user-456",
+      "name": "测试会话2",
+      "inputs": {},
+      "messages": [
+        {
+          "message_id": "22222222-3333-4444-5555-666666666661",
+          "query": "如何退货？",
+          "answer": "退货流程如下：\n1. 在订单页面申请退货\n2. 填写退货原因\n3. 等待审核通过\n4. 寄回商品\n5. 收到商品后3-5个工作日退款",
+          "from_source": "api",
+          "created_at": "2024-01-01T11:00:00Z"
+        },
+        {
+          "message_id": "22222222-3333-4444-5555-666666666662",
+          "query": "",
+          "answer": "补充说明：如果是质量问题，我们承担运费；如果是个人原因，需要您自行承担运费。",
+          "from_source": "console",
+          "created_at": "2024-01-01T11:01:00Z"
+        }
+      ]
+    }
+  ]
+}

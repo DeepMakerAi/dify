@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import ConversationList from './conversation-list'
 import ChatPanel from './chat-panel'
+import ImportDialog from './import-dialog'
 import type { ChatConversationsResponse } from '@/models/log'
 import { get } from '@/service/base'
 
@@ -28,6 +29,9 @@ export default function AgentWorkspace({ appId }: Props) {
 
   return (
     <div className="flex h-full flex-col">
+      <div className="mb-3 flex items-center justify-end">
+        <ImportDialog appId={appId} onSuccess={() => refetchConversations()} />
+      </div>
       <div className="flex h-0 grow gap-3">
         <div className="w-80 shrink-0">
           <ConversationList
